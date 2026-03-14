@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iBall • Official Hub</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #0f0719;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(147, 51, 234, 0.15) 0%, transparent 30%),
+                        radial-gradient(circle at 80% 70%, rgba(126, 34, 206, 0.15) 0%, transparent 30%),
+                        radial-gradient(circle at 40% 80%, rgba(192, 132, 252, 0.1) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 550px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+            animation: muncul 1s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        @keyframes muncul {
+            0% {
+                opacity: 0;
+                transform: scale(0.95) translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* Profile card */
+        .profile-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(147, 51, 234, 0.2);
+            border-radius: 40px;
+            padding: 35px 25px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5),
+                        0 0 0 1px rgba(147, 51, 234, 0.1) inset;
+            margin-bottom: 25px;
+        }
+
+        /* Foto Profile dengan FALLBACK */
+        .avatar-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #9333ea, #c084fc);
+            padding: 4px;
+            box-shadow: 0 20px 40px rgba(147, 51, 234, 0.5);
+            transition: all 0.5s ease;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 25px 50px rgba(147, 51, 234, 0.7);
+        }
+
+        .avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            /* FOTO UTAMA */
+            background-image: url('Screenshot_2026-03-14-14-24-39-799_com.ss.android.ugc.trill-edit.jpg');
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a2e; /* fallback warna gelap */
+        }
+
+        /* Fallback icon (hidden by default) */
+        .fallback-icon {
+            display: none;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #9333ea, #6b21a5);
+            color: white;
+            font-size: 60px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Kalo foto gagal load, class error ditambahin via JS */
+        .avatar-inner.error {
+            background-image: none !important;
+        }
+        .avatar-inner.error .fallback-icon {
+            display: flex;
+        }
+
+        .profile-name {
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .profile-name h1 {
+            color: white;
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 10px rgba(147, 51, 234, 0.5);
+            line-height: 1.2;
+        }
+
+        .profile-badge {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .badge {
+            background: rgba(147, 51, 234, 0.2);
+            color: #c084fc;
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            border: 1px solid rgba(147, 51, 234, 0.3);
+            backdrop-filter: blur(5px);
+            display: inline-block;
+        }
+
+        .badge i {
+            margin-right: 5px;
+            font-size: 0.8rem;
+            color: #ffd700;
+        }
+
+        /* Social Links - LANGSUNG KLIK MASUK APP */
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .social-item {
+            animation: slideUp 0.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        .social-item:nth-child(1) { animation-delay: 0.1s; }
+        .social-item:nth-child(2) { animation-delay: 0.2s; }
+        .social-item:nth-child(3) { animation-delay: 0.3s; }
+        .social-item:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            padding: 18px 25px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(147, 51, 234, 0.2);
+            border-radius: 25px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .social-link:hover::before {
+            left: 100%;
+        }
+
+        .social-link:hover {
+            background: rgba(147, 51, 234, 0.2);
+            border-color: rgba(147, 51, 234, 0.5);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(147, 51, 234, 0.3);
+        }
+
+        .social-link:active {
+            transform: translateY(0);
+        }
+
+        .icon-wrapper {
+            width: 50px;
+            height: 50px;
+            background: rgba(147, 51, 234, 0.2);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(147, 51, 234, 0.3);
+        }
+
+        .social-link:hover .icon-wrapper {
+            background: rgba(147, 51, 234, 0.4);
+            transform: rotate(5deg) scale(1.05);
+        }
+
+        .icon-wrapper i {
+            font-size: 28px;
+            color: white;
+        }
+
+        .social-info {
+            flex: 1;
+        }
+
+        .social-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: white;
+        }
+
+        .social-username {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 400;
+        }
+
+        .arrow-wrapper {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-link:hover .arrow-wrapper {
+            background: rgba(147, 51, 234, 0.4);
+            transform: translateX(5px);
+            border-color: rgba(147, 51, 234, 0.5);
+        }
+
+        .arrow-wrapper i {
+            font-size: 18px;
+            color: white;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.85rem;
+            font-weight: 300;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="profile-card">
+            <!-- Foto Profile dengan FALLBACK SYSTEM -->
+            <div class="avatar-container">
+                <div class="avatar">
+                    <div class="avatar-inner" id="profilePhoto">
+                        <!-- Fallback icon (muncul kalo foto gagal) -->
+                        <div class="fallback-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nama -->
+            <div class="profile-name">
+                <h1>iBall</h1>
+            </div>
+
+            <!-- Badge -->
+            <div class="profile-badge">
+                <span class="badge">
+                    <i class="fas fa-check-circle"></i> OFFICIAL HUB
+                </span>
+            </div>
+
+            <!-- Social Links - LANGSUNG KLIK -->
+            <div class="social-links">
+                <!-- TikTok -->
+                <div class="social-item">
+                    <a href="https://www.tiktok.com/@whos_reyy0" class="social-link" target="_blank">
+                        <div class="icon-wrapper">
+                            <i class="fab fa-tiktok"></i>
+                        </div>
+                        <div class="social-info">
+                            <div class="social-name">TikTok</div>
+                            <div class="social-username">@whos_reyy0</div>
+                        </div>
+                        <div class="arrow-wrapper">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- WhatsApp Channel -->
+                <div class="social-item">
+                    <a href="https://whatsapp.com/channel/0029VbBWDcJF6sn0zVpYUS0j" class="social-link" target="_blank">
+                        <div class="icon-wrapper">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="social-info">
+                            <div class="social-name">WhatsApp Channel</div>
+                            <div class="social-username">iBall Channel</div>
+                        </div>
+                        <div class="arrow-wrapper">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Instagram -->
+                <div class="social-item">
+                    <a href="https://instagram.com/ibal11011" class="social-link" target="_blank">
+                        <div class="icon-wrapper">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <div class="social-info">
+                            <div class="social-name">Instagram</div>
+                            <div class="social-username">@ibal11011</div>
+                        </div>
+                        <div class="arrow-wrapper">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Telegram -->
+                <div class="social-item">
+                    <a href="https://t.me/iball_Xxr" class="social-link" target="_blank">
+                        <div class="icon-wrapper">
+                            <i class="fab fa-telegram-plane"></i>
+                        </div>
+                        <div class="social-info">
+                            <div class="social-name">Telegram</div>
+                            <div class="social-username">@ibal_xxR</div>
+                        </div>
+                        <div class="arrow-wrapper">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>click langsung masuk • ungu aesthetic • iBall</p>
+        </div>
+    </div>
+
+    <script>
+        // FALLBACK SYSTEM: Cek apakah foto bisa di-load
+        (function() {
+            const avatarInner = document.getElementById('profilePhoto');
+            const fotoUrl = 'Screenshot_2026-03-14-14-24-39-799_com.ss.android.ugc.trill-edit.jpg';
+            
+            // Buat objek Image untuk test
+            const testImg = new Image();
+            testImg.src = fotoUrl;
+            
+            // Kalo sukses load foto
+            testImg.onload = function() {
+                console.log('Foto berhasil di-load');
+                // Udah otomatis ke display via CSS
+            };
+            
+            // Kalo gagal load foto
+            testImg.onerror = function() {
+                console.log('Foto gagal di-load, pake fallback');
+                avatarInner.classList.add('error');
+                // Hapus background image
+                avatarInner.style.backgroundImage = 'none';
+            };
+            
+            // Kasih timeout 3 detik, kalo belum load juga pake fallback
+            setTimeout(function() {
+                if (!testImg.complete || testImg.naturalHeight === 0) {
+                    avatarInner.classList.add('error');
+                    avatarInner.style.backgroundImage = 'none';
+                }
+            }, 3000);
+        })();
+
+        // Biar makin responsif dan smooth
+        document.querySelectorAll('.social-link').forEach(link => {
+            link.addEventListener('click', function() {
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+        });
+    </script>
+</body>
+</html>
